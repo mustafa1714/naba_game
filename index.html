@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 رحلة آيات النبأ - لعبة تعليمية قرآنية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Arial Unicode MS';
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rules-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .rules-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .rules-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-section li {
+            padding: 10px 0;
+            padding-right: 30px;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .rules-section li:before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .card-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            line-height: 35px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-ayah {
+            font-size: 1.1em;
+            color: #333;
+            margin: 10px 0;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .card-ayah-number {
+            font-size: 0.9em;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .card-toggle {
+            background: #f0f0f0;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9em;
+            color: #667eea;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .card-toggle:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .game-mode {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .game-mode h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .game-mode p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .game-instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        .game-instructions h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .game-instructions ol {
+            padding-right: 20px;
+            line-height: 1.8;
+        }
+
+        .game-instructions li {
+            margin-bottom: 10px;
+        }
+
+        .star-display {
+            font-size: 2em;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .score-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .score-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #667eea;
+        }
+
+        .score-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .score-card .score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .footer {
+            background: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .tabs {
+                gap: 5px;
+            }
+
+            .tab-button {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 رحلة آيات النبأ</h1>
+            <p>لعبة تعليمية قرآنية ممتعة لحفظ سورة النبأ (الآيات 1-11)</p>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab('cards')">البطاقات</button>
+                <button class="tab-button" onclick="switchTab('rules')">قواعد اللعبة</button>
+                <button class="tab-button" onclick="switchTab('game')">طريقة اللعب</button>
+            </div>
+
+            <!-- Tab: البطاقات -->
+            <div id="cards" class="tab-content active">
+                <div class="cards-grid" id="cardsGrid"></div>
+            </div>
+
+            <!-- Tab: قواعد اللعبة -->
+            <div id="rules" class="tab-content">
+                <div class="rules-section">
+                    <h3>📋 قواعد اللعبة الأساسية</h3>
+                    <ul>
+                        <li>تقسيم البنات إلى فريقين أو أكثر</li>
+                        <li>كل فريق يحاول تذكر الآية المناسبة للصورة المعروضة</li>
+                        <li>الإجابة الصحيحة والكاملة تستحق نجمة واحدة</li>
+                        <li>يمكن للفريق الآخر الإجابة إذا لم يجب الفريق الأول</li>
+                        <li>الفريق الذي يجمع أكثر نجوم يفوز باللعبة</li>
+                    </ul>
+                </div>
+
+                <div class="rules-section">
+                    <h3>🎯 نصائح للمعلمة</h3>
+                    <ul>
+                        <li>ابدأي بآيات سهلة ثم انتقلي للأصعب</li>
+                        <li>شجعي الفتيات على المشاركة والتفاعل</li>
+                        <li>اشرحي معنى الآية بطريقة مبسطة وممتعة</li>
+                        <li>استخدمي الصور لتوضيح معاني الآيات</li>
+                        <li>كرري الآيات عدة مرات لتثبيت الحفظ</li>
+                    </ul>
+                </div>
+
+                <div class="rules-section">
+                    <h3>⭐ نظام النقاط</h3>
+                    <ul>
+                        <li>إجابة صحيحة وكاملة: ⭐ نجمة واحدة</li>
+                        <li>إجابة صحيحة لكن ناقصة: ½ نجمة</li>
+                        <li>إجابة خاطئة: 0 نجوم</li>
+                        <li>يمكن إضافة نقاط إضافية للسرعة والتركيز</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tab: طريقة اللعب -->
+            <div id="game" class="tab-content">
+                <div class="game-mode">
+                    <h3>🎮 كيفية لعب اللعبة</h3>
+                    <p>هذه لعبة تفاعلية تساعد الفتيات على حفظ وتذكر آيات سورة النبأ بطريقة ممتعة وشيقة.</p>
+                    
+                    <div class="game-instructions">
+                        <h4>المرحلة الأولى: اكتشفي الآية</h4>
+                        <ol>
+                            <li>ارفعي صورة من البطاقات (استخدمي الشاشة أو اطبعي البطاقات)</li>
+                            <li>اسألي الفريق: "من يتذكر الآية التي تتكلم عن هذه الصورة؟"</li>
+                            <li>الفريق يحاول تذكر الآية الكاملة</li>
+                            <li>إذا أكملها صحيحاً يحصل على نجمة ⭐</li>
+                        </ol>
+                    </div>
+
+                    <div class="game-instructions">
+                        <h4>المرحلة الثانية: التنافس بين الفريقين</h4>
+                        <ol>
+                            <li>كل فريق يحاول جمع أكثر نجوم</li>
+                            <li>الفريق الذي لا يجيب يمكن للفريق الآخر الإجابة</li>
+                            <li>استمري حتى تنتهي جميع البطاقات</li>
+                            <li>الفريق الذي يجمع أكثر نجوم هو الفائز</li>
+                        </ol>
+                    </div>
+
+                    <div class="game-instructions">
+                        <h4>المرحلة الثالثة: تعميق الفهم</h4>
+                        <ol>
+                            <li>بعد الانتهاء من اللعبة، اشرحي معاني الآيات</li>
+                            <li>ناقشي الدروس المستفادة من كل آية</li>
+                            <li>شجعي الفتيات على تطبيق معاني الآيات في حياتهن</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="score-board">
+                    <div class="score-card">
+                        <h4>الفريق الأول</h4>
+                        <div class="score" id="team1Score">0</div>
+                        <p>نجوم</p>
+                    </div>
+                    <div class="score-card">
+                        <h4>الفريق الثاني</h4>
+                        <div class="score" id="team2Score">0</div>
+                        <p>نجوم</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button onclick="addScore('team1')" style="padding: 12px 24px; margin: 10px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1em;">+1 للفريق الأول</button>
+                    <button onclick="addScore('team2')" style="padding: 12px 24px; margin: 10px; background: #764ba2; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1em;">+1 للفريق الثاني</button>
+                    <button onclick="resetScores()" style="padding: 12px 24px; margin: 10px; background: #999; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1em;">إعادة تعيين</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🌟 لعبة تعليمية قرآنية لحفظ سورة النبأ</p>
+            <p>تم تصميمها بحب لتعليم القرآن الكريم للأطفال</p>
+        </div>
+    </div>
+
+    <script>
+        // البيانات الأساسية للآيات
+        const ayat = [
+            {
+                number: 1,
+                ayah: "عَمَّ يَتَسَاءَلُونَ",
+                image: "images/card_1.png"
+            },
+            {
+                number: 2,
+                ayah: "عَنِ النَّبَإِ الْعَظِيمِ",
+                image: "images/card_2.png"
+            },
+            {
+                number: 3,
+                ayah: "الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ",
+                image: "images/card_3.png"
+            },
+            {
+                number: 4,
+                ayah: "كَلَّا سَيَعْلَمُونَ",
+                image: "images/card_4.png"
+            },
+            {
+                number: 5,
+                ayah: "ثُمَّ كَلَّا سَيَعْلَمُونَ",
+                image: "images/card_5.png"
+            },
+            {
+                number: 6,
+                ayah: "أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا",
+                image: "images/card_6.png"
+            },
+            {
+                number: 7,
+                ayah: "وَالْجِبَالَ أَوْتَادًا",
+                image: "images/card_7.png"
+            },
+            {
+                number: 8,
+                ayah: "وَخَلَقْنَاكُمْ أَزْوَاجًا",
+                image: "images/card_8.png"
+            },
+            {
+                number: 9,
+                ayah: "وَجَعَلْنَا نَوْمَكُمْ سُبَاتًا",
+                image: "images/card_9.png"
+            },
+            {
+                number: 10,
+                ayah: "وَجَعَلْنَا اللَّيْلَ لِبَاسًا",
+                image: "images/card_10.png"
+            },
+            {
+                number: 11,
+                ayah: "وَجَعَلْنَا النَّهَارَ مَعَاشًا",
+                image: "images/card_11.png"
+            }
+        ];
+
+        let team1Score = 0;
+        let team2Score = 0;
+
+        // تحميل البطاقات
+        function loadCards() {
+            const grid = document.getElementById('cardsGrid');
+            grid.innerHTML = '';
+            
+            ayat.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card-container';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="آية ${item.number}" class="card-image" onerror="this.style.background='#f0f0f0'; this.style.display='none';">
+                    <div class="card-content">
+                        <div class="card-number">${item.number}</div>
+                        <div class="card-ayah" style="display: none;" id="ayah-${index}">
+                            ${item.ayah}
+                        </div>
+                        <div class="card-ayah-number" id="ayah-num-${index}">
+                            الآية ${item.number}
+                        </div>
+                        <button class="card-toggle" onclick="toggleAyah(${index})">إظهار الآية</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // إظهار/إخفاء الآية
+        function toggleAyah(index) {
+            const ayahDiv = document.getElementById(`ayah-${index}`);
+            const numDiv = document.getElementById(`ayah-num-${index}`);
+            const button = event.target;
+            
+            if (ayahDiv.style.display === 'none') {
+                ayahDiv.style.display = 'block';
+                numDiv.style.display = 'none';
+                button.textContent = 'إخفاء الآية';
+            } else {
+                ayahDiv.style.display = 'none';
+                numDiv.style.display = 'block';
+                button.textContent = 'إظهار الآية';
+            }
+        }
+
+        // تبديل التبويبات
+        function switchTab(tabName) {
+            // إخفاء جميع المحتويات
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // إزالة الفئة النشطة من جميع الأزرار
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المختار
+            document.getElementById(tabName).classList.add('active');
+            
+            // تفعيل الزر المناسب
+            event.target.classList.add('active');
+        }
+
+        // إضافة نقاط
+        function addScore(team) {
+            if (team === 'team1') {
+                team1Score++;
+                document.getElementById('team1Score').textContent = team1Score;
+            } else {
+                team2Score++;
+                document.getElementById('team2Score').textContent = team2Score;
+            }
+        }
+
+        // إعادة تعيين النقاط
+        function resetScores() {
+            team1Score = 0;
+            team2Score = 0;
+            document.getElementById('team1Score').textContent = '0';
+            document.getElementById('team2Score').textContent = '0';
+        }
+
+        // تحميل البطاقات عند فتح الصفحة
+        window.addEventListener('load', loadCards);
+    </script>
+</body>
+</html>
